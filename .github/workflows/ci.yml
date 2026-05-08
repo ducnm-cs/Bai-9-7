@@ -1,5 +1,5 @@
 name: Full CI/CD Pipeline
-
+#tự trigger khi có push thẳng lên main hoặc khi có PR
 on:
   push:
     branches: [ "main" ]
@@ -10,7 +10,7 @@ jobs:
   build:
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: write #cho phép bot comment lên PR
 
     strategy:
       matrix:
@@ -50,9 +50,8 @@ jobs:
       if: always()
 
     - name: Checkstyle PR Reviewer
-      uses: dbelyaev/action-checkstyle@v0.7.6
+      uses: dbelyaev/action-checkstyle@v0.7
       if: github.event_name == 'pull_request'
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         reporter: github-pr-review
-        checkstyle_report: target/checkstyle-result.xml
